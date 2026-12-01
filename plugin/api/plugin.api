@@ -109,15 +109,43 @@ public final class io/github/gmazzo/docker/compose/DockerContainer$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/gmazzo/docker/compose/DockerContainer$NetworkSettings {
-	public static final field Companion Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+public final class io/github/gmazzo/docker/compose/DockerContainer$Network {
+	public static final field Companion Lio/github/gmazzo/docker/compose/DockerContainer$Network$Companion;
+	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Ljava/util/Map;
-	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings;
-	public static synthetic fun copy$default (Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings;
+	public final fun copy (Ljava/lang/String;)Lio/github/gmazzo/docker/compose/DockerContainer$Network;
+	public static synthetic fun copy$default (Lio/github/gmazzo/docker/compose/DockerContainer$Network;Ljava/lang/String;ILjava/lang/Object;)Lio/github/gmazzo/docker/compose/DockerContainer$Network;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getIpAddress ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/gmazzo/docker/compose/DockerContainer$Network$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/gmazzo/docker/compose/DockerContainer$Network$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/gmazzo/docker/compose/DockerContainer$Network;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/gmazzo/docker/compose/DockerContainer$Network;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class io/github/gmazzo/docker/compose/DockerContainer$Network$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/gmazzo/docker/compose/DockerContainer$NetworkSettings {
+	public static final field Companion Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings;
+	public static synthetic fun copy$default (Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lio/github/gmazzo/docker/compose/DockerContainer$NetworkSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIpAddress ()Ljava/lang/String;
+	public final fun getNetworks ()Ljava/util/Map;
 	public final fun getPorts ()Ljava/util/Map;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -137,13 +165,13 @@ public final class io/github/gmazzo/docker/compose/DockerContainer$NetworkSettin
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class io/github/gmazzo/docker/compose/DockerContainer$Ports {
-	public static final field Companion Lio/github/gmazzo/docker/compose/DockerContainer$Ports$Companion;
+public final class io/github/gmazzo/docker/compose/DockerContainer$Port {
+	public static final field Companion Lio/github/gmazzo/docker/compose/DockerContainer$Port$Companion;
 	public fun <init> (Ljava/lang/String;I)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
-	public final fun copy (Ljava/lang/String;I)Lio/github/gmazzo/docker/compose/DockerContainer$Ports;
-	public static synthetic fun copy$default (Lio/github/gmazzo/docker/compose/DockerContainer$Ports;Ljava/lang/String;IILjava/lang/Object;)Lio/github/gmazzo/docker/compose/DockerContainer$Ports;
+	public final fun copy (Ljava/lang/String;I)Lio/github/gmazzo/docker/compose/DockerContainer$Port;
+	public static synthetic fun copy$default (Lio/github/gmazzo/docker/compose/DockerContainer$Port;Ljava/lang/String;IILjava/lang/Object;)Lio/github/gmazzo/docker/compose/DockerContainer$Port;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHostIp ()Ljava/lang/String;
 	public final fun getHostPort ()I
@@ -151,17 +179,17 @@ public final class io/github/gmazzo/docker/compose/DockerContainer$Ports {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class io/github/gmazzo/docker/compose/DockerContainer$Ports$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lio/github/gmazzo/docker/compose/DockerContainer$Ports$$serializer;
+public final synthetic class io/github/gmazzo/docker/compose/DockerContainer$Port$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/gmazzo/docker/compose/DockerContainer$Port$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/gmazzo/docker/compose/DockerContainer$Ports;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/gmazzo/docker/compose/DockerContainer$Port;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/gmazzo/docker/compose/DockerContainer$Ports;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/gmazzo/docker/compose/DockerContainer$Port;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 }
 
-public final class io/github/gmazzo/docker/compose/DockerContainer$Ports$Companion {
+public final class io/github/gmazzo/docker/compose/DockerContainer$Port$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
