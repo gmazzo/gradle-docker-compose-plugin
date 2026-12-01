@@ -152,6 +152,7 @@ public abstract class DockerComposeService : BuildService<DockerComposeService.P
             }
             .filter { (name) -> include == null || name in include }
             .filter { (name) -> exclude == null || name !in exclude }
+            .distinct()
             .toMutableList()
 
         val endAt = start + parameters.waitForTCPPorts.timeout.get()
@@ -233,7 +234,9 @@ public abstract class DockerComposeService : BuildService<DockerComposeService.P
         }.let { it.groupValues[2] to it.groupValues[1].toInt() }
 
     private val DockerContainer.host: String
-        get() = networkSettings.ipAddress.takeIf { it.isNotBlank() } ?: InetAddress.getByName(null).hostAddress
+        get() = networkSettings.ipAddress.takeUnless { it.isNullOrBlank() } ?:
+        networkSettings.networks?.values?.firstNotNullOf { nw -> nw.ipAddress.takeUnless { it.isNullOrBlank() } } ?:
+        InetAddress.getByName(null).hostAddress
 
     public interface Params : BuildServiceParameters, DockerComposeSettings {
 
