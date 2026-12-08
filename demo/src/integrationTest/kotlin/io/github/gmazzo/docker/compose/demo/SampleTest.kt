@@ -33,11 +33,10 @@ class SampleTest {
 
     @Test
     fun `can connect to db`() {
-        val dbHost = System.getProperty("container.integrationTest-db.host")
         val dbPort = System.getProperty("container.integrationTest-db.tcp3306")
 
         DriverManager.registerDriver(com.mysql.cj.jdbc.Driver())
-        DriverManager.getConnection("jdbc:mysql://$dbHost:$dbPort/", "root", "test").use {
+        DriverManager.getConnection("jdbc:mysql://127.0.0.1:$dbPort/", "root", "test").use {
             assertEquals("MySQL", it.metaData.databaseProductName)
             assertEquals("26.7.0", it.metaData.databaseProductVersion)
         }
@@ -45,10 +44,9 @@ class SampleTest {
 
     @Test
     fun `can fetch content from a proxy`() {
-        val proxyHost = System.getProperty("container.integrationTest-proxy.host")
         val proxyPort = System.getProperty("container.integrationTest-proxy.tcp80")
 
-        URL("http://$proxyHost:$proxyPort").openStream().use {
+        URL("http://127.0.0.1:$proxyPort").openStream().use {
             assertTrue(it.bufferedReader().readText().startsWith("<!DOCTYPE html>"))
         }
     }

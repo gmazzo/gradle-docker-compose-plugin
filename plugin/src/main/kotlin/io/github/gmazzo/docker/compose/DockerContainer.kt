@@ -27,18 +27,24 @@ public data class DockerContainer(
         @SerialName("Pid") val pid: Int,
         @SerialName("ExitCode") val exitCode: Int,
         @SerialName("Error") val error: String?,
-        @Serializable(with = InstantSerializer::class) @SerialName("StartedAt") val startedAt: Instant?,
-        @Serializable(with = InstantSerializer::class) @SerialName("FinishedAt") val finishedAt: Instant?,
+        @Serializable(with = InstantSerializer::class) @SerialName("StartedAt") val startedAt: Instant? = null,
+        @Serializable(with = InstantSerializer::class) @SerialName("FinishedAt") val finishedAt: Instant? = null,
     )
 
     @Serializable
     public data class NetworkSettings(
-        @SerialName("IPAddress") val ipAddress: String,
-        @SerialName("Ports") val ports: Map<String, List<Ports>?>,
+        @SerialName("IPAddress") val ipAddress: String? = null,
+        @SerialName("Networks") val networks: Map<String, Network>? = null,
+        @SerialName("Ports") val ports: Map<String, List<Port>?>,
     )
 
     @Serializable
-    public data class Ports(
+    public data class Network(
+        @SerialName("IPAddress") val ipAddress: String? = null,
+    )
+
+    @Serializable
+    public data class Port(
         @SerialName("HostIp") val hostIp: String,
         @SerialName("HostPort") val hostPort: Int,
     )

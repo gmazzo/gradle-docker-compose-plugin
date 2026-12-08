@@ -140,20 +140,20 @@ public abstract class DockerComposeService : BuildService<DockerComposeService.P
         logger.lifecycle("Waiting for TCP ports to become available...")
         val ports = containers.asSequence()
             .flatMap { container ->
-                val containerHost = container.host
-
                 container.networkSettings.ports.asSequence().flatMap { (name, bindings) ->
                     val (type, port) = name.typeAndPort
 
                     if (type.equals("tcp", ignoreCase = true)) bindings.orEmpty().asSequence().map {
-                        Triple("${container.name.removePrefix("/")}:$type$port", containerHost, it.hostPort)
+                        "${container.name.removePrefix("/")}:$type$port" to it.hostPort
                     } else emptySequence()
                 }
             }
             .filter { (name) -> include == null || name in include }
             .filter { (name) -> exclude == null || name !in exclude }
+            .distinct()
             .toMutableList()
 
+        val host = "127.0.0.1"
         val endAt = start + parameters.waitForTCPPorts.timeout.get()
         var attempt = 0
         while (System.currentTimeMillis() < endAt && ports.isNotEmpty()) {
@@ -163,7 +163,7 @@ public abstract class DockerComposeService : BuildService<DockerComposeService.P
             val it = ports.iterator()
 
             while (it.hasNext()) {
-                val (name, host, port) = it.next()
+                val (name, port) = it.next()
 
                 logger.info("Trying to connect to `{}` -> `{}:{}` (attempt #{})...", name, host, port, attempt)
                 runCatching {
@@ -183,7 +183,7 @@ public abstract class DockerComposeService : BuildService<DockerComposeService.P
             logger.warn(
                 "Ports still not available after `{}`:\n{}",
                 duration,
-                ports.joinToString(separator = "") { (name, host, port) -> " - $name -> $host:$port\n" })
+                ports.joinToString(separator = "") { (name, port) -> " - $name -> $host:$port\n" })
         }
     }
 
@@ -233,7 +233,9 @@ public abstract class DockerComposeService : BuildService<DockerComposeService.P
         }.let { it.groupValues[2] to it.groupValues[1].toInt() }
 
     private val DockerContainer.host: String
-        get() = networkSettings.ipAddress.takeIf { it.isNotBlank() } ?: InetAddress.getByName(null).hostAddress
+        get() = networkSettings.ipAddress.takeUnless { it.isNullOrBlank() } ?:
+        networkSettings.networks?.values?.firstNotNullOf { nw -> nw.ipAddress.takeUnless { it.isNullOrBlank() } } ?:
+        InetAddress.getByName(null).hostAddress
 
     public interface Params : BuildServiceParameters, DockerComposeSettings {
 

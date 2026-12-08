@@ -73,21 +73,21 @@ class DockerComposePluginTest {
             assertEquals(emptyMap(), test.buildService.get().containersAsSystemProperties)
             assertEquals(
                 mapOf(
-                    "container.integrationTest-app.host" to "127.0.0.1",
+                    "container.integrationTest-app.host" to "172.x.y.z",
                     "container.integrationTest-app.tcp80" to "8080",
-                    "container.integrationTest-other.host" to "127.0.0.1",
+                    "container.integrationTest-other.host" to "172.x.y.z",
                     "container.integrationTest-other.tcp80" to "8090",
                     "container.integrationTest-other.tcp81" to "8091",
-                ), integrationTest.buildService.get().containersAsSystemProperties
+                ), integrationTest.buildService.get().containersAsSystemProperties.sanitized
             )
             assertEquals(
                 mapOf(
-                    "CONTAINER_INTEGRATIONTEST_APP_HOST" to "127.0.0.1",
+                    "CONTAINER_INTEGRATIONTEST_APP_HOST" to "172.x.y.z",
                     "CONTAINER_INTEGRATIONTEST_APP_TCP80" to "8080",
-                    "CONTAINER_INTEGRATIONTEST_OTHER_HOST" to "127.0.0.1",
+                    "CONTAINER_INTEGRATIONTEST_OTHER_HOST" to "172.x.y.z",
                     "CONTAINER_INTEGRATIONTEST_OTHER_TCP80" to "8090",
                     "CONTAINER_INTEGRATIONTEST_OTHER_TCP81" to "8091",
-                ), integrationTest.buildService.get().containersAsEnvironmentVariables
+                ), integrationTest.buildService.get().containersAsEnvironmentVariables.sanitized
             )
         } finally {
             services.configureEach {
@@ -95,5 +95,8 @@ class DockerComposePluginTest {
             }
         }
     }
+
+    private val Map<String, String>.sanitized
+        get() = mapValues { (_, value) -> value.replace("(?<=172\\.)\\d+\\.\\d+\\.\\d+".toRegex(), "x.y.z") }
 
 }
